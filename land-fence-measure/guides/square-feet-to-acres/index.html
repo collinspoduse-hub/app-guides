@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Square Feet to Acres: How to Convert and Estimate Lot Size | Land &amp; Fence Measure</title>
+<meta name="description" content="How to convert square feet to acres, with the 43,560 square feet per acre figure, a small converter for rectangles, and a table of common lot sizes.">
+<link rel="canonical" href="https://collinspoduse-hub.github.io/app-guides/land-fence-measure/guides/square-feet-to-acres/">
+<meta name="apple-itunes-app" content="app-id=6833682161">
+<link rel="stylesheet" href="../guides.css">
+</head>
+<body>
+<nav class="top"><a href="../../">Land &amp; Fence Measure</a> · <a href="../">Planning guides</a></nav>
+<h1>Square feet to acres: how to convert and estimate lot size</h1>
+<p class="muted">A planning guide for homeowners, homesteaders, and landscapers. Figures here are planning estimates, not a legal survey.</p>
+
+<h2>The conversion</h2>
+<p>One acre is 43,560 square feet. So:</p>
+<ul>
+<li><b>Square feet to acres:</b> divide the square feet by 43,560.</li>
+<li><b>Acres to square feet:</b> multiply the acres by 43,560.</li>
+</ul>
+<p>Example: a lot of 10,000 square feet is 10,000 ÷ 43,560 = 0.23 acres (rounded).</p>
+
+<h2>Starting from length and width</h2>
+<p>For a rectangular lot, multiply length by width (both in feet) to get square feet, then divide by 43,560.</p>
+<p>Example: a 100 ft by 200 ft lot is 20,000 square feet, and 20,000 ÷ 43,560 = 0.46 acres (rounded).</p>
+<p>Lots that are not rectangles can be split into rectangles and triangles, worked out piece by piece, and added together. For an irregular shape, measuring on a satellite map is usually easier than measuring by hand.</p>
+
+<h2>Quick converter</h2>
+<form id="f" onsubmit="return false">
+<label for="mode">I know the</label>
+<select id="mode"><option value="sqft">square feet</option><option value="lw">length and width (feet)</option><option value="acres">acres</option></select>
+<div id="a1"><label for="sqft">Square feet</label><input id="sqft" type="number" min="0" step="any" value="10000"></div>
+<div id="a2" hidden><label for="len">Length (feet)</label><input id="len" type="number" min="0" step="any" value="100">
+<label for="wid">Width (feet)</label><input id="wid" type="number" min="0" step="any" value="200"></div>
+<div id="a3" hidden><label for="ac">Acres</label><input id="ac" type="number" min="0" step="any" value="1"></div>
+<button type="button" id="go">Convert</button>
+</form>
+<p id="out" aria-live="polite"></p>
+<script>
+(function(){
+  var ACRE = 43560;
+  var mode = document.getElementById('mode');
+  function show(){
+    document.getElementById('a1').hidden = mode.value !== 'sqft';
+    document.getElementById('a2').hidden = mode.value !== 'lw';
+    document.getElementById('a3').hidden = mode.value !== 'acres';
+  }
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v >= 0 ? v : 0; }
+  function fmt(n, d){ return n.toLocaleString('en-US', {maximumFractionDigits: d}); }
+  function calc(){
+    var sqft;
+    if (mode.value === 'sqft') sqft = num('sqft');
+    else if (mode.value === 'lw') sqft = num('len') * num('wid');
+    else sqft = num('ac') * ACRE;
+    var acres = sqft / ACRE;
+    document.getElementById('out').textContent = fmt(sqft, 0) + ' square feet = ' + fmt(acres, 3) + ' acres (planning estimate).';
+  }
+  mode.addEventListener('change', function(){ show(); calc(); });
+  document.getElementById('go').addEventListener('click', calc);
+  show(); calc();
+})();
+</script>
+
+<h2>Common sizes</h2>
+<table>
+<tr><th>Square feet</th><th>Acres (rounded)</th></tr>
+<tr><td>5,000</td><td>0.115</td></tr>
+<tr><td>10,000</td><td>0.230</td></tr>
+<tr><td>20,000</td><td>0.459</td></tr>
+<tr><td>43,560</td><td>1.000</td></tr>
+<tr><td>87,120</td><td>2.000</td></tr>
+</table>
+
+<div class="cta">
+<p><b>Measuring an irregular lot:</b> Land &amp; Fence Measure lets you draw a shape on a satellite map for free. Premium shows the acres, area in every unit, perimeter, and side lengths, and can measure by walking the boundary with GPS. Results are planning estimates, not a legal survey.</p>
+<a class="btn" href="https://apps.apple.com/app/apple-store/id6833682161?pt=129761861&amp;ct=web_seo&amp;mt=8">View Land &amp; Fence Measure on the App Store</a>
+</div>
+
+<h2>Related guides</h2>
+<ul>
+<li><a href="../fence-post-spacing/">Fence post spacing: how to plan posts for a straight run</a></li>
+<li><a href="../">All planning guides</a></li>
+</ul>
+
+<div class="note">Planning estimate only. This is not a survey and is not for deeds or official property lines. Check important numbers before you order materials or build.</div>
+<footer><a href="../../privacy.html">Privacy Policy</a> · <a href="../../terms.html">Terms of Use (EULA)</a> · <a href="../../support.html">Support</a> · Hathaway Apps</footer>
+</body>
+</html>

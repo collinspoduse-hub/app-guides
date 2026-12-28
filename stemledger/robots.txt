@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://collinspoduse-hub.github.io/app-guides/stemledger/sitemap.xml

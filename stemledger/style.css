@@ -1,0 +1,18 @@
+
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem 3rem; line-height: 1.55; color: #23302A; background: #FBF8F4; }
+a { color: #7A3E5C; }
+h1 { font-size: 1.7rem; }
+h2 { margin-top: 1.6rem; }
+.muted { color: #5C5650; }
+nav.top { font-size: .95rem; margin-bottom: 1rem; }
+.note { background: #F3E9EE; border-left: 4px solid #7A3E5C; padding: .6rem .9rem; margin: 1.2rem 0; }
+.cta { background: #fff; border: 1px solid #E3D8DE; border-radius: 10px; padding: .8rem 1rem; margin: 1.4rem 0; }
+.cta a.btn { display: inline-block; background: #7A3E5C; color: #fff; text-decoration: none; padding: .5rem .9rem; border-radius: 8px; margin-top: .3rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid #E3D8DE; padding: .45rem .6rem; text-align: left; }
+th { background: #F3E9EE; }
+label { display: block; margin-top: .6rem; }
+input { font-size: 1rem; padding: .35rem; width: 10rem; max-width: 100%; }
+button { font-size: 1rem; padding: .45rem .9rem; margin-top: .8rem; background: #7A3E5C; color: #fff; border: 0; border-radius: 8px; }
+#out { margin-top: .8rem; }
+footer { margin-top: 2.5rem; font-size: .9rem; color: #5C5650; border-top: 1px solid #E3D8DE; padding-top: .8rem; }

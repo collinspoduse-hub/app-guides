@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flower Bunch Calculator: Stems to Wholesale Bunches | StemLedger</title>
+<meta name="description" content="Work out how many wholesale bunches of one flower to buy: stems needed, stems per bunch, and a spoilage buffer, with leftover stems shown.">
+<link rel="canonical" href="https://collinspoduse-hub.github.io/app-guides/stemledger/guides/flower-bunch-calculator/">
+<meta name="apple-itunes-app" content="app-id=6851374043">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<nav class="top"><a href="../../">StemLedger</a> · <a href="../">Guides</a></nav>
+<h1>Flower bunch calculator: stems to wholesale bunches</h1>
+<p class="muted">For one flower at a time. Enter the stems you need, how many stems come in a bunch, and a spoilage buffer.</p>
+
+<h2>The steps</h2>
+<ol>
+<li><b>Add the spoilage buffer.</b> Stems with buffer = stems needed × (1 + spoilage %). Round up to a whole stem.</li>
+<li><b>Round up to whole bunches.</b> Bunches = stems with buffer ÷ stems per bunch, rounded up.</li>
+<li><b>Count leftovers.</b> Leftover stems = bunches × stems per bunch − stems with buffer.</li>
+</ol>
+<p>Example: you need 85 stems of roses, roses come 25 to a bunch, and you use a 10% buffer. 85 × 1.10 = 93.5, which rounds up to 94 stems. 94 ÷ 25 = 3.76, which rounds up to 4 bunches. 4 × 25 = 100 stems received, so 100 − 94 = 6 leftover stems.</p>
+
+<h2>Calculator</h2>
+<form onsubmit="return false">
+<label for="need">Stems needed</label><input id="need" type="number" min="0" step="1" value="85">
+<label for="per">Stems per bunch</label><input id="per" type="number" min="1" step="1" value="25">
+<label for="spoil">Spoilage buffer (%)</label><input id="spoil" type="number" min="0" step="any" value="10">
+<button type="button" id="go">Calculate</button>
+</form>
+<div id="out" aria-live="polite"></div>
+<script>
+(function(){
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v >= 0 ? v : 0; }
+  function calc(){
+    var need = num('need'), per = num('per'), spoil = num('spoil');
+    var out = document.getElementById('out');
+    if (per < 1) { out.textContent = 'Enter stems per bunch of 1 or more.'; return; }
+    var buffered = Math.ceil(need * (1 + spoil / 100) - 1e-9);
+    var bunches = Math.ceil(buffered / per);
+    var received = bunches * per;
+    var left = received - buffered;
+    out.innerHTML = '<p><b>Stems with buffer:</b> ' + buffered + '<br><b>Bunches to buy:</b> ' + bunches + '<br><b>Stems received:</b> ' + received + '<br><b>Leftover stems:</b> ' + left + '</p>';
+  }
+  document.getElementById('go').addEventListener('click', calc);
+  calc();
+})();
+</script>
+
+<h2>Worked examples</h2>
+<table>
+<tr><th>Stems needed</th><th>Stems per bunch</th><th>Buffer</th><th>Stems with buffer</th><th>Bunches</th><th>Leftovers</th></tr>
+<tr><td>85</td><td>25</td><td>10%</td><td>94</td><td>4</td><td>6</td></tr>
+<tr><td>50</td><td>10</td><td>10%</td><td>55</td><td>6</td><td>5</td></tr>
+<tr><td>120</td><td>25</td><td>0%</td><td>120</td><td>5</td><td>5</td></tr>
+<tr><td>30</td><td>10</td><td>15%</td><td>35</td><td>4</td><td>5</td></tr>
+</table>
+
+<h2>Stems per bunch</h2>
+<p>Stems per bunch depends on the flower and the supplier, so use the pack size on your wholesale list. Searches such as "how many stems in a bunch of roses" and "lisianthus stems per bunch" show that florists look this up flower by flower.</p>
+
+<div class="cta">
+<p><b>Planning a whole event:</b> This page handles one flower. StemLedger, an iPhone app, adds up every stem across an event's arrangements, applies each flower's spoilage buffer, rounds up to whole bunches, and shows leftovers. It also builds recipes stem by stem with retail pricing and margin checks. Free covers 1 active event. Pro adds unlimited events, Client Quote PDF exports, and Wholesale Order Sheet PDF and CSV exports.</p>
+<a class="btn" href="https://apps.apple.com/app/apple-store/id6851374043?pt=129761861&amp;ct=web_seo&amp;mt=8">View StemLedger on the App Store</a>
+</div>
+
+<h2>Related</h2>
+<ul>
+<li><a href="../floral-recipes-for-weddings/">Floral recipes for weddings: how to list stems per arrangement</a></li>
+<li><a href="../">All StemLedger guides</a></li>
+<li><a href="../../">StemLedger home</a></li>
+</ul>
+<footer><a href="https://collinspoduse-hub.github.io/hathaway-apps-legal/stemledger/privacy.html">Privacy Policy</a> · <a href="https://collinspoduse-hub.github.io/hathaway-apps-legal/stemledger/terms.html">Terms of Use</a></footer>
+</body>
+</html>
