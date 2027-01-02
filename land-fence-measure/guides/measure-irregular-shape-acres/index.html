@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Measure an Irregular Shape in Acres (Worked Example) | Land &amp; Fence Measure</title>
+<meta name="description" content="Find the acreage of an irregular lot or field: split it into rectangles, triangles, and trapezoids, add the pieces, and divide by 43,560. Formulas and two worked examples.">
+<link rel="canonical" href="https://collinspoduse-hub.github.io/app-guides/land-fence-measure/guides/measure-irregular-shape-acres/">
+<meta name="apple-itunes-app" content="app-id=6833682161">
+<link rel="stylesheet" href="../guides.css">
+</head>
+<body>
+<nav class="top"><a href="../../">Land &amp; Fence Measure</a> · <a href="../">Planning guides</a></nav>
+<h1>How to measure an irregular shape in acres</h1>
+<p class="muted">A planning guide for homeowners, homesteaders, and landscapers with lots and fields that aren't neat rectangles. Results are planning estimates, not a legal survey.</p>
+
+<h2>The short answer</h2>
+<ol>
+<li>Sketch the lot and mark each corner.</li>
+<li>Split it into simple shapes: rectangles, triangles, and trapezoids.</li>
+<li>Measure what each shape needs (in feet), work out each area in square feet, and add them up.</li>
+<li>Divide the total by 43,560 to get acres.</li>
+</ol>
+<p>This split-and-add method is the standard field approach: the FAO's surveying training manual describes dividing an irregular field into regular areas such as triangles and rectangles, calculating each one separately, and adding them for the total (<a href="https://www.fao.org/4/r7021e/r7021e06.htm" rel="nofollow">FAO, Calculating surface areas of irregular shaped fields</a>). The 43,560 figure is the U.S. definition of an acre, 43,560 square feet (<a href="https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors" rel="nofollow">NIST unit conversion table</a>).</p>
+
+<h2>Area formulas you need</h2>
+<table>
+<tr><th>Shape</th><th>Measure</th><th>Area in square feet</th></tr>
+<tr><td>Rectangle</td><td>Length and width</td><td>length × width</td></tr>
+<tr><td>Triangle</td><td>A base and the height square to that base</td><td>½ × base × height</td></tr>
+<tr><td>Trapezoid (two parallel sides)</td><td>Both parallel sides and the distance between them</td><td>(side 1 + side 2) ÷ 2 × distance</td></tr>
+<tr><td>Triangle, three sides only</td><td>All three side lengths a, b, c</td><td>s = (a + b + c) ÷ 2, then √(s × (s − a) × (s − b) × (s − c))</td></tr>
+</table>
+<p>The last row is Heron's formula. It helps when you can measure sides and a diagonal but can't easily measure a height at a right angle.</p>
+
+<h2>Worked example 1: a lot split into three shapes</h2>
+<p>Say a lot has a rectangular front, a triangle off one side, and a tapered back section. You measure each piece in feet:</p>
+<table>
+<tr><th>Piece</th><th>Measurements</th><th>Math</th><th>Area</th></tr>
+<tr><td>A: rectangle</td><td>300 ft × 200 ft</td><td>300 × 200</td><td>60,000 sq ft</td></tr>
+<tr><td>B: triangle</td><td>base 200 ft, height 120 ft</td><td>½ × 200 × 120</td><td>12,000 sq ft</td></tr>
+<tr><td>C: trapezoid</td><td>parallel sides 150 ft and 90 ft, 100 ft apart</td><td>(150 + 90) ÷ 2 × 100</td><td>12,000 sq ft</td></tr>
+<tr><td><b>Total</b></td><td></td><td>60,000 + 12,000 + 12,000</td><td><b>84,000 sq ft</b></td></tr>
+<tr><td><b>Acres</b></td><td></td><td>84,000 ÷ 43,560</td><td><b>about 1.93 acres</b></td></tr>
+</table>
+
+<h2>Worked example 2: four uneven sides plus one diagonal</h2>
+<p>Four side lengths alone don't fix the area of a four-sided lot, because the same four sides can lean into different shapes. Measure one diagonal too, and the lot becomes two triangles with three known sides each.</p>
+<p>Say the sides are 200, 180, 220, and 160 ft, and the diagonal that splits them into 200 + 180 and 220 + 160 is 250 ft.</p>
+<table>
+<tr><th>Triangle</th><th>Sides</th><th>s</th><th>Area (Heron's formula)</th></tr>
+<tr><td>1</td><td>200, 180, 250</td><td>315</td><td>√(315 × 115 × 135 × 65) ≈ 17,829 sq ft</td></tr>
+<tr><td>2</td><td>220, 160, 250</td><td>315</td><td>√(315 × 95 × 155 × 65) ≈ 17,364 sq ft</td></tr>
+<tr><td><b>Total</b></td><td></td><td></td><td><b>≈ 35,193 sq ft ≈ 0.81 acre</b></td></tr>
+</table>
+
+<h2>Measuring the pieces</h2>
+<ul>
+<li><b>On the ground:</b> use a long tape or measuring wheel, and stake each corner first. For a triangle's height, measure at a right angle from the base to the far corner; the FAO manual sets these heights out perpendicular to the base line before measuring.</li>
+<li><b>On a satellite map:</b> measure each side or diagonal with a map distance tool, or trace the whole outline with an area tool. See <a href="../measure-acres-on-google-maps/">How to measure acres on Google Maps or a satellite map</a>.</li>
+<li><b>Curved edges</b> (a creek, a cul-de-sac, a curving road): break the curve into several short straight segments. More, shorter segments follow the curve more closely.</li>
+</ul>
+
+<h2>Checklist for a better estimate</h2>
+<ul>
+<li>Use the same unit for every measurement. If a side is in yards, multiply by 3 for feet; if it's in miles, multiply by 5,280.</li>
+<li>Make sure the pieces don't overlap and don't leave gaps.</li>
+<li>Round only at the end, not on each piece.</li>
+<li>Redo the split a second way (for example, different diagonals). If the two totals are far apart, recheck your measurements.</li>
+<li>Slopes measure as flat map area. Fences, hedges, and tree lines may not be the legal property line; your deed, plat, or a licensed surveyor is the source for that.</li>
+</ul>
+
+<p>Converting the result: <a href="../square-feet-to-acres/">Square feet to acres: how to convert and estimate lot size</a>.</p>
+
+<div class="cta">
+<p><b>Tracing an odd-shaped lot on your iPhone:</b> Land &amp; Fence Measure lets you draw any shape on a satellite map for free. Premium shows the acres, area in every unit, perimeter, and side lengths. Results are planning estimates, not a legal survey.</p>
+<a class="btn" href="https://apps.apple.com/app/apple-store/id6833682161?pt=129761861&amp;ct=web_seo&amp;mt=8">View Land &amp; Fence Measure on the App Store</a>
+</div>
+
+<h2>Related guides</h2>
+<ul>
+<li><a href="../measure-acres-on-google-maps/">How to measure acres on Google Maps or a satellite map</a></li>
+<li><a href="../square-feet-to-acres/">Square feet to acres: how to convert and estimate lot size</a></li>
+<li><a href="../fence-post-spacing/">Fence post spacing: how to plan posts for a straight run</a></li>
+<li><a href="../">All planning guides</a></li>
+</ul>
+
+<div class="note">Planning estimate only. This is not a survey and is not for deeds or official property lines. Check important numbers before you order materials or build.</div>
+<footer><a href="../../privacy.html">Privacy Policy</a> · <a href="../../terms.html">Terms of Use (EULA)</a> · <a href="../../support.html">Support</a> · Hathaway Apps</footer>
+</body>
+</html>
